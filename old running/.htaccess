@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# 🔥 DO NOT rewrite static assets (corrected path)
+RewriteCond %{REQUEST_URI} ^/website/assets/ [OR]
+RewriteCond %{REQUEST_URI} \.(js|css|png|jpg|jpeg|gif|svg|ico)$
+RewriteRule ^ - [L]
+
+# Serve existing files normally
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+
+# React fallback
+RewriteRule ^ /website/index.html [L]
+</IfModule>

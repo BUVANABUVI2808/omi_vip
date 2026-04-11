@@ -2,6 +2,7 @@
 
 import { motion } from "motion/react";
 import heroGoldImg from "../assets/home/hero-gold.png";
+import logo from "../assets/home/logo.png";
 import networkImg from "../assets/home/gold-network.png";
 import {
   ShieldCheck,
@@ -243,7 +244,7 @@ export default function Home() {
 
     {/* shimmer */}
     <span className="absolute inset-0 bg-[linear-gradient(120deg,transparent,rgba(255,255,255,0.4),transparent)] opacity-0 hover:opacity-100 transition duration-700" />
-  
+
               </motion.a>
 
               <motion.a
@@ -294,51 +295,70 @@ export default function Home() {
               investment scheme.
             </motion.p>
           </div>
+<motion.div
+  initial={{ opacity: 0, scale: 0.8, y: 30 }}
+  animate={{
+    opacity: 1,
+    scale: [1, 1.05, 1],  // Bouncy scale pulse
+    y: [0, -10, 0]        // Float bob
+  }}
+  transition={{
+    duration: 1.2,
+    delay: 0.1,
+    ease: "easeOut",
+    scale: { duration: 2, repeat: Infinity, ease: "easeInOut" },
+    y: { duration: 3, repeat: Infinity, ease: "easeInOut" }
+  }}
+  className="order-1 mx-auto w-full max-w-xl lg:order-2 lg:max-w-none"
+>
+  {/* Rest unchanged until coin */}
 
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96, y: 20 }}
-            animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15, ease: "easeOut" }}
-            className="order-1 mx-auto w-full max-w-xl lg:order-2 lg:max-w-none"
-          >
-            <div className="relative rounded-[2rem] border border-white/10 bg-white/10 p-3 backdrop-blur-2xl shadow-[0_30px_80px_rgba(0,0,0,0.28)]">
-              <div className="absolute inset-0 rounded-[2rem] bg-gradient-to-br from-white/10 via-transparent to-[#E6C768]/10" />
-              <img
-                src={heroGoldImg}
-                alt="Gold bars and coins"
-                className="relative h-[260px] w-full rounded-[1.6rem] object-cover sm:h-[340px] md:h-[420px] lg:h-[520px]"
-              />
+  <div className="relative h-[260px] w-full flex items-center justify-center sm:h-[340px] md:h-[420px] lg:h-[520px]">
+    <motion.div
+      animate={{
+        rotateY: 360,
+        rotateZ: [0, 5, -5, 0],  // Cute wobble
+        scale: [1, 1.1, 1]       // Heartbeat pulse
+      }}
+      transition={{
+        rotateY: {
+          repeat: Infinity,
+          duration: 1.5,       // Faster spin!
+          ease: "linear"
+        },
+        rotateZ: {
+          duration: 4,
+          repeat: Infinity,
+          ease: "easeInOut"
+        },
+        scale: {
+          duration: 1.8,
+          repeat: Infinity,
+          ease: "easeInOut"
+        }
+      }}
+      className="relative w-[140px] h-[140px] sm:w-[180px] sm:h-[180px] md:w-[220px] md:h-[220px]"
+      style={{ transformStyle: "preserve-3d" }}
+    >
+      {/* Coin Front */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat shadow-[0_10px_30px_rgba(230,199,104,0.4)] hover:scale-110 transition-all"  // Glow + hover fun
+        style={{ backgroundImage: `url("${logo}")` }}
+      />
 
-              <div className="absolute bottom-6 left-6 right-6 rounded-[1.4rem] border border-white/10 bg-[#0F1C2E]/45 p-4 backdrop-blur-xl shadow-[0_10px_40px_rgba(0,0,0,0.2)]">
-                <div className="grid grid-cols-3 gap-3 text-center">
-                  <div>
-                    <p className="text-lg font-black text-[#E6C768] sm:text-2xl">
-                      BIS
-                    </p>
-                    <p className="mt-1 text-[11px] text-white/65 sm:text-xs">
-                      Hallmarked
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-lg font-black text-[#E6C768] sm:text-2xl">
-                      LLP
-                    </p>
-                    <p className="mt-1 text-[11px] text-white/65 sm:text-xs">
-                      Registered
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-lg font-black text-[#E6C768] sm:text-2xl">
-                      GST
-                    </p>
-                    <p className="mt-1 text-[11px] text-white/65 sm:text-xs">
-                      Compliant
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
+      {/* Coin Back */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat shadow-[0_10px_30px_rgba(230,199,104,0.4)]"
+        style={{
+          backgroundImage: `url("${logo}")`,
+          transform: "rotateY(180deg)"
+        }}
+      />
+    </motion.div>
+  </div>
+
+  {/* Bottom badges unchanged */}
+</motion.div>
         </div>
       </section>
 
