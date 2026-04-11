@@ -302,7 +302,7 @@ export default function Home() {
     scale: [1, 1.05, 1],  // Bouncy scale pulse
     y: [0, -10, 0]        // Float bob
   }}
-  
+
   transition={{
     duration: 1.2,
     delay: 0.1,
